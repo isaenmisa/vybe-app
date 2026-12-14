@@ -1,0 +1,5 @@
+{
+  "applinks": {
+    "details": [{ "appIDs": ["EQUIPO.es.vybe.app"], "components": [{ "/": "/s/*" }] }]
+  }
+}

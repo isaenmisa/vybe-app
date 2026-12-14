@@ -1,0 +1,41 @@
+# Configuración del CLI de Supabase (local con `supabase start` y referencia
+# para el proyecto en la nube). Los valores de la nube se ajustan en el panel
+# de Supabase: ver docs/DESPLIEGUE.md.
+project_id = "vybe"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/reset", "es.vybe.app://reset", "es.vybe.app://"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = true
+template = "Tu código VYBE! es {{ .Code }}"

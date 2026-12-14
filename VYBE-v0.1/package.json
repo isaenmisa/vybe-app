@@ -1,0 +1,15 @@
+{
+  "name": "vybe",
+  "private": true,
+  "description": "VYBE! · calendario cultural interactivo (app móvil + panel de administración + backend Supabase)",
+  "workspaces": ["shared", "app", "admin", "dev"],
+  "scripts": {
+    "dev:backend": "node dev/local-supabase.mjs",
+    "dev:app": "npm --workspace app run dev",
+    "dev:admin": "npm --workspace admin run dev",
+    "build": "npm --workspace app run build && npm --workspace admin run build",
+    "typecheck": "npm --workspace app run typecheck && npm --workspace admin run typecheck",
+    "test:db": "./dev/test-db.sh",
+    "test:e2e": "npm --workspace app run test:e2e"
+  }
+}
